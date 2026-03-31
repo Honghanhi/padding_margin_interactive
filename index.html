@@ -1,0 +1,138 @@
+
+<style>
+  .root { padding: 1.5rem 1rem 1rem; font-size: 14px; }
+  .scene { display: flex; align-items: center; justify-content: center; margin: 0 0 1.5rem; min-height: 320px; }
+  .outer { background: transparent; display: inline-flex; align-items: center; justify-content: center; position: relative; }
+  .margin-box {
+    background: rgba(239,159,39,0.15);
+    border: 2px dashed #BA7517;
+    border-radius: 4px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    transition: all 0.25s ease;
+  }
+  .border-box {
+    background: #185FA5;
+    border-radius: 3px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.25s ease;
+  }
+  .padding-box {
+    background: rgba(61,185,117,0.25);
+    border-radius: 2px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.25s ease;
+  }
+  .content-box {
+    background: var(--color-background-primary);
+    border-radius: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 500;
+    font-size: 13px;
+    color: var(--color-text-primary);
+    width: 80px;
+    height: 40px;
+    text-align: center;
+    line-height: 1.3;
+    flex-shrink: 0;
+  }
+  .label-row { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; margin-bottom: 1.25rem; }
+  .label { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--color-text-secondary); }
+  .swatch { width: 14px; height: 14px; border-radius: 3px; flex-shrink: 0; }
+  .controls { display: flex; flex-direction: column; gap: 14px; max-width: 480px; margin: 0 auto; }
+  .ctrl { display: flex; align-items: center; gap: 12px; }
+  .ctrl label { min-width: 80px; font-size: 13px; color: var(--color-text-secondary); }
+  .ctrl input[type=range] { flex: 1; }
+  .ctrl .val { min-width: 36px; text-align: right; font-size: 13px; font-weight: 500; color: var(--color-text-primary); }
+  .info-cards { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin: 1.25rem 0 0; }
+  .info-card { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 10px 12px; }
+  .info-card .name { font-size: 12px; color: var(--color-text-secondary); margin-bottom: 4px; }
+  .info-card .size { font-size: 20px; font-weight: 500; color: var(--color-text-primary); }
+  .info-card .unit { font-size: 11px; color: var(--color-text-secondary); }
+  .divider { border: none; border-top: 0.5px solid var(--color-border-tertiary); margin: 1.25rem 0; }
+</style>
+<div class="root">
+  <div class="scene">
+    <div class="margin-box" id="mbox">
+      <div class="border-box" id="bbox">
+        <div class="padding-box" id="pbox">
+          <div class="content-box">Nội dung</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="label-row">
+    <div class="label"><div class="swatch" style="background:rgba(239,159,39,0.35);border:2px dashed #BA7517"></div> Margin</div>
+    <div class="label"><div class="swatch" style="background:#185FA5"></div> Border</div>
+    <div class="label"><div class="swatch" style="background:rgba(61,185,117,0.4)"></div> Padding</div>
+    <div class="label"><div class="swatch" style="background:var(--color-background-primary);border:0.5px solid var(--color-border-primary)"></div> Content</div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="controls">
+    <div class="ctrl">
+      <label>Margin</label>
+      <input type="range" min="0" max="60" value="24" step="4" id="sl-margin" oninput="update()">
+      <span class="val" id="v-margin">24px</span>
+    </div>
+    <div class="ctrl">
+      <label>Border</label>
+      <input type="range" min="0" max="20" value="4" step="1" id="sl-border" oninput="update()">
+      <span class="val" id="v-border">4px</span>
+    </div>
+    <div class="ctrl">
+      <label>Padding</label>
+      <input type="range" min="0" max="60" value="20" step="4" id="sl-padding" oninput="update()">
+      <span class="val" id="v-padding">20px</span>
+    </div>
+  </div>
+
+  <div class="info-cards">
+    <div class="info-card">
+      <div class="name">Margin</div>
+      <div class="size" id="ic-margin">24</div>
+      <div class="unit">px — khoảng cách bên ngoài</div>
+    </div>
+    <div class="info-card">
+      <div class="name">Padding</div>
+      <div class="size" id="ic-padding">20</div>
+      <div class="unit">px — khoảng đệm bên trong</div>
+    </div>
+    <div class="info-card">
+      <div class="name">Tổng chiều rộng</div>
+      <div class="size" id="ic-total">136</div>
+      <div class="unit">px (nội dung + padding + border)</div>
+    </div>
+  </div>
+</div>
+
+<script>
+function update() {
+  const m = +document.getElementById('sl-margin').value;
+  const b = +document.getElementById('sl-border').value;
+  const p = +document.getElementById('sl-padding').value;
+
+  document.getElementById('v-margin').textContent = m + 'px';
+  document.getElementById('v-border').textContent = b + 'px';
+  document.getElementById('v-padding').textContent = p + 'px';
+
+  document.getElementById('mbox').style.padding = m + 'px';
+  document.getElementById('bbox').style.padding = p + 'px';
+  document.getElementById('bbox').style.border = b + 'px solid #1d6fbc';
+
+  document.getElementById('ic-margin').textContent = m;
+  document.getElementById('ic-padding').textContent = p;
+  document.getElementById('ic-total').textContent = 80 + p * 2 + b * 2;
+}
+update();
+</script>
